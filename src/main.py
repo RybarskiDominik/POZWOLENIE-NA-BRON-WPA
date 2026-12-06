@@ -9,8 +9,11 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 from quiz_app.database import Database
 from quiz_app.initial_import import import_on_first_start
-from quiz_app.file_manager.file_manager import APP_NAME, APP_VERSION, FileManager
+from quiz_app.file_manager.file_manager import FileManager
 from quiz_app.ui.main_window import MainWindow
+
+APP_NAME = "Pozwolenie na broń"
+APP_VERSION = "1.0.4.0"
 
 
 def main() -> int:

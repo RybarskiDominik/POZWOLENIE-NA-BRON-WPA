@@ -6,6 +6,7 @@ from copy import deepcopy
 from PySide6.QtCore import QEvent, QSize, Qt, QTimer
 from PySide6.QtGui import QAction, QIcon, QPalette
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QFormLayout,
@@ -26,7 +27,7 @@ from ..catalog import ERROR_RATE_THRESHOLD_PERCENT, Catalog
 from ..database import Database
 from ..initial_import import import_on_first_start
 from ..models import Settings
-from ..file_manager.file_manager import APP_NAME, UI_DIRECTORY, FileManager
+from ..file_manager.file_manager import UI_DIRECTORY, FileManager
 from ..quiz import QuizSession
 from ..study import (
     cancel_session,
@@ -56,7 +57,7 @@ class MainWindow(QMainWindow):
         self.session = None
         self.study_window = None
         self.settings_window = None
-        self.setWindowTitle(f"{APP_NAME} — pytania, quizy i testy")
+        self.setWindowTitle(f"{QApplication.applicationName()} — pytania, quizy i testy")
         self.resize(1000, 720)
         self.setMinimumSize(760, 540)
         self.build_toolbar()

@@ -3,7 +3,7 @@
 import sqlite3
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtWidgets import (
     QDialog, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
     QLineEdit, QMessageBox, QPushButton, QTabWidget, QVBoxLayout, QWidget,
@@ -100,9 +100,16 @@ class ProgramSettingsWindow(QDialog):
         files_layout.addWidget(backup_group)
         files_layout.addStretch()
         tabs.addTab(files, "Pliki i kopie")
+
+        footer = QHBoxLayout()
+        footer.addWidget(QLabel(
+            f"{QCoreApplication.applicationName()} · wersja {QCoreApplication.applicationVersion()}"
+        ))
+        footer.addStretch()
         close = QPushButton("Zamknij")
         close.clicked.connect(self.close)
-        layout.addWidget(close, alignment=Qt.AlignmentFlag.AlignRight)
+        footer.addWidget(close)
+        layout.addLayout(footer)
         self.refresh()
 
     def refresh(self):

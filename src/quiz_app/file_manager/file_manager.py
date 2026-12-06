@@ -11,9 +11,6 @@ from pathlib import Path
 
 from .constans import BACKUPS_FOLDER_NAME, DB_FILE, MATERIALS_FOLDER_NAME, QUESTIONS_FOLDER_NAME
 
-APP_NAME = "Pozwolenie na broń"
-APP_VERSION = "1.0.3.0"
-
 if getattr(sys, "frozen", False):
     APP_DIRECTORY = Path(sys.executable).resolve().parent
     DATA_DIRECTORY = (
@@ -47,7 +44,7 @@ class FileManager:
         if settings is None:
             from PySide6.QtCore import QSettings
 
-            settings = QSettings("Nauka", APP_NAME)
+            settings = QSettings()
         self.settings = settings
         self.app_directory = Path(app_directory or APP_DIRECTORY).resolve()
         self.data_directory = Path(data_directory or DATA_DIRECTORY).resolve()
