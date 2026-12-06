@@ -3,13 +3,14 @@
 import sqlite3
 from copy import deepcopy
 
-from PySide6.QtCore import QEvent, QSize, Qt, QTimer
-from PySide6.QtGui import QAction, QIcon, QPalette
+from PySide6.QtCore import QEvent, QSize, Qt, QTimer, QUrl
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QPalette
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QComboBox,
     QFormLayout,
+    QHBoxLayout,
     QLabel,
     QMainWindow,
     QMessageBox,
@@ -67,6 +68,7 @@ class MainWindow(QMainWindow):
         self.build_quiz()
         self.build_result()
         self.build_status_bar()
+        self.update_theme_icons()
         self.reload_sheets(settings.sheet_id)
         self.sheet_selector.currentIndexChanged.connect(self.sheet_changed)
         self.set_selector.currentIndexChanged.connect(self.preferences_changed)
@@ -156,6 +158,24 @@ class MainWindow(QMainWindow):
         self.pages.addWidget(self.result_page)
 
     def build_status_bar(self):
+        status_bar = self.statusBar()
+        self.status_text = QLabel()
+        text_policy = self.status_text.sizePolicy()
+        text_policy.setHorizontalPolicy(QSizePolicy.Policy.Ignored)
+        text_policy.setRetainSizeWhenHidden(True)
+        self.status_text.setSizePolicy(text_policy)
+        status_bar.addWidget(self.status_text, 1)
+
+        github_url = QUrl("https://github.com/RybarskiDominik/POZWOLENIE-NA-BRON-WPA")
+        self.github_button = QToolButton()
+        self.github_button.setText(" GitHub ")
+        self.github_button.setFixedWidth(75)
+        self.github_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.github_button.setAutoRaise(True)
+        self.github_button.setToolTip("Otwórz repozytorium projektu w przeglądarce")
+        self.github_button.clicked.connect(lambda: QDesktopServices.openUrl(github_url))
+        status_bar.addPermanentWidget(self.github_button)
+
         self.settings_action = QAction("Ustawienia…", self)
         self.settings_action.triggered.connect(self.show_settings)
         self.settings_button = QToolButton()
@@ -164,21 +184,23 @@ class MainWindow(QMainWindow):
         self.settings_button.setAutoRaise(True)
         self.settings_button.setIconSize(QSize(22, 22))
         self.settings_button.setAccessibleName("Ustawienia programu")
-        self.update_settings_icon()
-        self.statusBar().addPermanentWidget(self.settings_button)
-        self.status_text = QLabel()
-        self.statusBar().addWidget(self.status_text, 1)
+        right_side = QWidget()
+        right_layout = QHBoxLayout(right_side)
+        right_layout.setContentsMargins(0, 0, 0, 0)
+        right_layout.addWidget(self.settings_button, alignment=Qt.AlignmentFlag.AlignRight)
+        status_bar.addPermanentWidget(right_side, 1)
 
-    def update_settings_icon(self):
+    def update_theme_icons(self):
         dark_background = self.palette().color(QPalette.ColorRole.Window).lightness() < 128
         variant = "light" if dark_background else "dark"
         self.settings_action.setIcon(QIcon(str(UI_DIRECTORY / f"Zębatka-{variant}.svg")))
+        self.github_button.setIcon(QIcon(str(UI_DIRECTORY / f"Github-{variant}.svg")))
 
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ApplicationPaletteChange):
             if hasattr(self, "settings_action"):
-                self.update_settings_icon()
+                self.update_theme_icons()
 
     def reload_sheets(self, sheet_id=None):
         self.sheet_selector.blockSignals(True)
