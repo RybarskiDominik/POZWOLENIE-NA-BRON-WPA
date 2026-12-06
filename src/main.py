@@ -13,7 +13,7 @@ from quiz_app.file_manager.file_manager import FileManager
 from quiz_app.ui.main_window import MainWindow
 
 APP_NAME = "Pozwolenie na broń"
-APP_VERSION = "1.0.5.0"
+APP_VERSION = "1.0.5.1"
 
 
 def main() -> int:
