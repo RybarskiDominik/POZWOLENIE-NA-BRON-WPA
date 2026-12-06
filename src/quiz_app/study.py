@@ -195,7 +195,7 @@ def record_answer(connection, session, position, item, set_id, kind):
             item.answered_at,
         ),
     )
-    if not item.is_correct or kind != "problems_keep":
+    if not item.is_correct or kind == "problems":
         connection.execute(
             "UPDATE questions SET is_problem = ? WHERE id = ? AND sheet_id = ?",
             (not item.is_correct, question_id, session.sheet_id),

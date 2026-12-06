@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 # Minimalny odsetek błędnych odpowiedzi (0–100). Po zmianie uruchom aplikację ponownie.
-ERROR_RATE_THRESHOLD_PERCENT = 10
+ERROR_RATE_THRESHOLD_PERCENT = 5
 
 
 @dataclass(frozen=True)

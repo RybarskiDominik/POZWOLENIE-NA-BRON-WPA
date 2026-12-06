@@ -12,7 +12,7 @@ from pathlib import Path
 from .constans import BACKUPS_FOLDER_NAME, DB_FILE, MATERIALS_FOLDER_NAME, QUESTIONS_FOLDER_NAME
 
 APP_NAME = "Pozwolenie na broń"
-APP_VERSION = "1.0.0.0"
+APP_VERSION = "1.0.3.0"
 
 if getattr(sys, "frozen", False):
     APP_DIRECTORY = Path(sys.executable).resolve().parent
